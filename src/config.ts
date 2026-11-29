@@ -6,12 +6,12 @@ export const SITE = {
   url: 'https://jviera.github.io',
   avatar: '/avatar.jpg',
   role: {
-    es: 'Ingeniero de Software | Especialista en Bases de Datos',
-    en: 'Software Engineer | Database Specialist',
+    es: 'Software Engineer · DevOps & Full Stack',
+    en: 'Software Engineer · DevOps & Full Stack',
   },
   bio: {
-    es: 'Ingeniero de Software egresado del Instituto Tecnológico de Toluca con especialidad en Bases de Datos. Apasionado por la arquitectura de datos, el rendimiento y soluciones de software escalables.',
-    en: 'Software Engineer graduated from Instituto Tecnológico de Toluca specialized in Databases. Passionate about data architecture, performance optimization, and scalable software solutions.',
+    es: 'Autodidacta y pragmático. Ingeniero en Sistemas Computacionales (ITToluca) con especialidad en Bases de Datos y amplia experiencia en Java, DevOps, Kubernetes y Docker.',
+    en: 'Self-taught and pragmatic Software Engineer (ITToluca) specialized in Databases, with extensive experience in Java, DevOps, Kubernetes, and Docker.',
   },
   location: 'Toluca, México / Remoto',
   social: {

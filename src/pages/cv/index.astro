@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { useTranslations } from '../../i18n/ui';
-import { SITE } from '../../config';
 
 const lang = 'es';
 const t = useTranslations(lang);
@@ -14,12 +13,13 @@ const t = useTranslations(lang);
         {t('cv.title')}
       </h2>
       <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
-        {t('cv.subtitle')}
+        José Barbarito Viera Rebolledo • Software Engineer
       </p>
     </div>
 
     <a
       href="/cv.pdf"
+      download="CV-Jose-Viera.pdf"
       target="_blank"
       class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm transition-all self-start sm:self-auto"
     >
@@ -31,6 +31,13 @@ const t = useTranslations(lang);
   </div>
 
   <div class="space-y-12">
+    <!-- Extracto -->
+    <section>
+      <div class="p-5 rounded-xl border border-blue-100 dark:border-blue-900/40 bg-blue-50/40 dark:bg-blue-950/20 text-sm text-gray-700 dark:text-gray-300 leading-relaxed">
+        Autodidacta, pragmático, apasionado de la tecnología especialmente interesado en el desarrollo de Software, arquitectura de datos, automatización DevOps e ingeniería backend de alto desempeño.
+      </div>
+    </section>
+
     <!-- Experiencia Laboral -->
     <section>
       <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
@@ -41,38 +48,109 @@ const t = useTranslations(lang);
       </h3>
 
       <div class="relative border-l-2 border-gray-200 dark:border-slate-800 ml-3 space-y-8">
-        <!-- Item 1 -->
+        <!-- TSYS DevOps -->
         <div class="ml-6 relative">
           <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-blue-600 ring-4 ring-white dark:ring-slate-900"></span>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
             <h4 class="text-base font-bold text-gray-900 dark:text-white">
-              Senior Software Engineer
+              DevOps Engineer
             </h4>
-            <span class="text-xs font-medium text-gray-500">2023 — Presente</span>
+            <span class="text-xs font-medium text-gray-500">Julio 2023 — Presente</span>
           </div>
-          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">Tech Solutions Inc. • Remoto</p>
-          <ul class="list-disc list-outside ml-4 text-sm text-gray-600 dark:text-gray-300 space-y-1">
-            <li>Liderazgo en el diseño y arquitectura de microservicios y plataformas web de alto tráfico.</li>
-            <li>Optimización del rendimiento de aplicaciones reduciendo los tiempos de carga en un 40%.</li>
-            <li>Implementación de prácticas DevOps y pipelines automatizados de CI/CD.</li>
-          </ul>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400">TSYS • Toluca, México</p>
         </div>
 
-        <!-- Item 2 -->
+        <!-- Seguritech -->
         <div class="ml-6 relative">
           <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
             <h4 class="text-base font-bold text-gray-900 dark:text-white">
-              Software Developer
+              Full Stack Engineer
             </h4>
-            <span class="text-xs font-medium text-gray-500">2020 — 2023</span>
+            <span class="text-xs font-medium text-gray-500">Noviembre 2022 — Julio 2023</span>
           </div>
-          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">Digital Innovation Studio</p>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400">Seguritech • Ciudad de México, México</p>
+        </div>
+
+        <!-- NetPay -->
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Senior Java Software Engineer
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Febrero 2021 — Julio 2021</span>
+          </div>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">NetPay • Monterrey, Nuevo León, México</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Desarrollo de servicios REST, implementación de mejoras para procesos Batch, refactorización de código heredado y generación de reportes.
+          </p>
+        </div>
+
+        <!-- TSYS Líder Técnico -->
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Líder Técnico
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Enero 2016 — Noviembre 2019</span>
+          </div>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">TSYS • Toluca de Lerdo, México</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300 mb-2">
+            A cargo de un equipo de desarrollo para la nueva área de Portales, coordinando con áreas internas, refinando requerimientos, asignando y supervisando tareas.
+          </p>
           <ul class="list-disc list-outside ml-4 text-sm text-gray-600 dark:text-gray-300 space-y-1">
-            <li>Desarrollo de interfaces interactivas y APIs seguras para clientes internacionales.</li>
-            <li>Modelado de bases de datos relacionales y no relacionales escalables.</li>
-            <li>Colaboración activa en metodologías ágiles (Scrum/Kanban) y revisiones de código.</li>
+            <li><strong>3D (Digital Data Delivery):</strong> Enrolamiento seguro de nuevos tarjetahabientes, envío de notificaciones, generación de estados de cuentas y descarga de CFDI.</li>
+            <li><strong>Hermes:</strong> Envío masivo de notificaciones vía E-Mail y SMS.</li>
+            <li><strong>Cerbero:</strong> Cifrado y descifrado de datos sensibles usando Luna HSM Appliance y APIs para la comunicación interna entre diferentes áreas de la compañía.</li>
           </ul>
+        </div>
+
+        <!-- TSYS Senior Java Developer -->
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Senior Java Developer
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Abril 2012 — Diciembre 2016</span>
+          </div>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">TSYS • Toluca de Lerdo, México</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Asignado al área de facturación electrónica para desarrollar la nueva plataforma para CFDI v3.2, diseñando el proceso desde la lectura de archivos, generación de XML, sellado, envío al SAT, reportes y notificaciones. Adicionalmente construcción del portal CFDI para clientes de baja demanda y servicios de timbrado online para terceros.
+          </p>
+        </div>
+
+        <!-- AdeA México Oficial -->
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Junior Java Developer
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Octubre 2009 — Marzo 2012</span>
+          </div>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">AdeA México Oficial • Toluca de Lerdo, México</p>
+          <ul class="list-disc list-outside ml-4 text-sm text-gray-600 dark:text-gray-300 space-y-1">
+            <li>Desarrollo del sistema para la captura y gestión documental para la red Vitamedica (concentración de pagos, recetas y preinscripciones a nivel nacional).</li>
+            <li>Proyecto Expediente Único para BBVA, unificando en un solo expediente de consulta toda la información almacenada de las diferentes sucursales por cuenta.</li>
+          </ul>
+        </div>
+
+        <!-- DSI Software -->
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Desarrollador Java
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Febrero 2008 — Septiembre 2009</span>
+          </div>
+          <p class="text-sm font-medium text-blue-600 dark:text-blue-400 mb-2">DSI Software • Toluca de Lerdo, México</p>
+          <p class="text-sm text-gray-600 dark:text-gray-300">
+            Participación activa en los proyectos Sistema Integral para Escuelas Normales del Estado de México y Verificentros, desde el análisis de requerimientos, modelado, desarrollo, pruebas e implementación.
+          </p>
         </div>
       </div>
     </section>
@@ -94,10 +172,32 @@ const t = useTranslations(lang);
             <h4 class="text-base font-bold text-gray-900 dark:text-white">
               Ingeniería en Sistemas Computacionales
             </h4>
-            <span class="text-xs font-medium text-gray-500">Graduado</span>
+            <span class="text-xs font-medium text-gray-500">2002 — 2007</span>
           </div>
           <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Instituto Tecnológico de Toluca</p>
-          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Especialidad en Bases de Datos (Modelado relacional y no relacional, optimización de consultas SQL, tuning, administración e integridad de datos).</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">Especialidad en Base de Datos</p>
+        </div>
+
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Inglés — Level 3 (B1)
+            </h4>
+            <span class="text-xs font-medium text-gray-500">Mayo 2021 — Diciembre 2021</span>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400">Lumos Language School</p>
+        </div>
+
+        <div class="ml-6 relative">
+          <span class="absolute -left-[31px] top-1.5 w-3.5 h-3.5 rounded-full bg-gray-400 dark:bg-gray-600 ring-4 ring-white dark:ring-slate-900"></span>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+            <h4 class="text-base font-bold text-gray-900 dark:text-white">
+              Técnico en Computación
+            </h4>
+            <span class="text-xs font-medium text-gray-500">1999 — 2001</span>
+          </div>
+          <p class="text-sm text-gray-600 dark:text-gray-400">Centro de Estudios Tecnológicos Industrial y de Servicios No. 117</p>
         </div>
       </div>
     </section>
@@ -113,23 +213,23 @@ const t = useTranslations(lang);
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/30">
-          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Lenguajes de Programación</h4>
-          <p class="text-xs text-gray-600 dark:text-gray-400">JavaScript, TypeScript, Python, SQL, HTML5/CSS3</p>
-        </div>
-
-        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/30">
-          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Frameworks & Librerías</h4>
-          <p class="text-xs text-gray-600 dark:text-gray-400">Astro, React, Node.js, Express, Tailwind CSS</p>
+          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">DevOps & Cloud</h4>
+          <p class="text-xs text-gray-600 dark:text-gray-400">Docker, Kubernetes, Git, CI/CD, Linux</p>
         </div>
 
         <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/30">
           <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Bases de Datos (Especialidad)</h4>
-          <p class="text-xs text-gray-600 dark:text-gray-400">PostgreSQL, MySQL, Oracle, SQL Server, SQLite, MongoDB, Redis, Modelado ER, Normalización & Query Tuning</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400">PostgreSQL, Modelado Relacional, Optimización & Query Tuning</p>
         </div>
 
         <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/30">
-          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Herramientas & DevOps</h4>
-          <p class="text-xs text-gray-600 dark:text-gray-400">Git, GitHub Actions, Docker, Linux, CI/CD</p>
+          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Backend & Lenguajes</h4>
+          <p class="text-xs text-gray-600 dark:text-gray-400">Java, Servicios REST, Procesos Batch, XML/CFDI, Luna HSM, Dart</p>
+        </div>
+
+        <div class="p-4 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/30">
+          <h4 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Web & Certificaciones</h4>
+          <p class="text-xs text-gray-600 dark:text-gray-400">HTML, CSS, Git, Dart, Certificado Nivel Inglés</p>
         </div>
       </div>
     </section>
@@ -142,11 +242,11 @@ const t = useTranslations(lang);
       <div class="flex flex-wrap gap-4 text-sm">
         <div class="flex items-center gap-2">
           <span class="font-bold text-gray-900 dark:text-white">Español:</span>
-          <span class="text-gray-600 dark:text-gray-400">Nativo</span>
+          <span class="text-gray-600 dark:text-gray-400">Nativo / Bilingüe</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="font-bold text-gray-900 dark:text-white">Inglés:</span>
-          <span class="text-gray-600 dark:text-gray-400">Profesional / Avanzado (B2/C1)</span>
+          <span class="text-gray-600 dark:text-gray-400">Competencia profesional (B1 — Lumos Language School)</span>
         </div>
       </div>
     </section>
