@@ -2,16 +2,16 @@
 export const SITE = {
   author: 'José Viera',
   title: 'José Viera | Ingeniero de Software',
-  description: 'Portafolio, Blog, CV y pensamientos sobre ingeniería de software, arquitectura y bases de datos.',
+  description: 'Portafolio y Blog.',
   url: 'https://jviera.github.io',
   avatar: '/avatar.jpg',
   role: {
-    es: 'Software Engineer · DevOps & Full Stack',
-    en: 'Software Engineer · DevOps & Full Stack',
+    es: 'Software Engineer',
+    en: 'Software Engineer',
   },
   bio: {
-    es: 'Autodidacta y pragmático. Ingeniero en Sistemas Computacionales (ITToluca) con especialidad en Bases de Datos y amplia experiencia en Java, DevOps, Kubernetes y Docker.',
-    en: 'Self-taught and pragmatic Software Engineer (ITToluca) specialized in Databases, with extensive experience in Java, DevOps, Kubernetes, and Docker.',
+    es: 'Autodidacta, pragmático, apasionado de la tecnología especialmente interesado en el desarrollo de Software.',
+    en: 'Self-taught, pragmatic, and passionate about technology, with a particular interest in software development.',
   },
   location: 'Toluca, México / Remoto',
   social: {
