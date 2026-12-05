@@ -4,6 +4,7 @@ description: "Reflexiones sobre la importancia de contar con un portafolio perso
 pubDate: 2026-11-21
 tags: ["Desarrollo", "Web", "Pensamientos", "Astro"]
 lang: "es"
+translationSlug: "welcome"
 draft: false
 ---
 

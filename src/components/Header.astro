@@ -5,9 +5,10 @@ import LanguagePicker from './LanguagePicker.astro';
 
 interface Props {
   lang: 'es' | 'en';
+  alternateUrl?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, alternateUrl } = Astro.props;
 const t = useTranslations(lang);
 const basePath = lang === 'es' ? '' : '/en';
 
@@ -53,7 +54,7 @@ const currentPath = Astro.url.pathname;
 
     <!-- Controls (Lang + Theme + Mobile toggle) -->
     <div class="flex items-center space-x-3">
-      <LanguagePicker currentLang={lang} />
+      <LanguagePicker currentLang={lang} alternateUrl={alternateUrl} />
       <ThemeToggle lang={lang} />
 
       <!-- Mobile menu hamburger button -->

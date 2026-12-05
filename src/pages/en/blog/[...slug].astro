@@ -17,9 +17,10 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const lang = 'en';
 const t = useTranslations(lang);
+const alternateUrl = post.data.translationSlug ? `/blog/${post.data.translationSlug}` : '/blog';
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} lang={lang}>
+<BaseLayout title={post.data.title} description={post.data.description} lang={lang} alternateUrl={alternateUrl}>
   <article>
     <div class="mb-6">
       <a href="/en/blog" class="text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline">

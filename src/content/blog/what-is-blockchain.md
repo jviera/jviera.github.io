@@ -4,6 +4,7 @@ description: "A clear, jargon-free guide to understanding how Blockchain works, 
 pubDate: 2026-12-03
 tags: ["Blockchain", "Technology", "Databases", "Explainer"]
 lang: "en"
+translationSlug: "que-es-blockchain"
 draft: false
 ---
 

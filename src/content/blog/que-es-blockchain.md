@@ -4,6 +4,7 @@ description: "Una guía clara y sin tecnicismos innecesarios sobre cómo funcion
 pubDate: 2026-12-03
 tags: ["Blockchain", "Tecnología", "Bases de Datos", "Divulgación"]
 lang: "es"
+translationSlug: "what-is-blockchain"
 draft: false
 ---
 

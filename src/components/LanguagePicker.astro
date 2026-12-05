@@ -3,13 +3,15 @@ import { languages } from '../i18n/ui';
 
 interface Props {
   currentLang: 'es' | 'en';
+  alternateUrl?: string;
 }
 
-const { currentLang } = Astro.props;
+const { currentLang, alternateUrl } = Astro.props;
 const currentPath = Astro.url.pathname;
 
 function getAlternateUrl(targetLang: 'es' | 'en') {
   if (targetLang === currentLang) return currentPath;
+  if (alternateUrl) return alternateUrl;
 
   if (targetLang === 'en') {
     // Pasar de ES a EN: añadir /en al inicio

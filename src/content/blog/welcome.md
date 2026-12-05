@@ -4,6 +4,7 @@ description: "Reflections on the importance of having a personal portfolio, shar
 pubDate: 2026-11-21
 tags: ["Development", "Web", "Thoughts", "Astro"]
 lang: "en"
+translationSlug: "bienvenida"
 draft: false
 ---
 
