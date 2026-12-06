@@ -1,0 +1,378 @@
+---
+interface Props {
+  lang?: 'es' | 'en';
+}
+
+const { lang = 'es' } = Astro.props;
+
+const copy = {
+  es: {
+    badge: 'Simulación interactiva',
+    title: 'Así funciona una cadena de bloques en tiempo real',
+    subtitle:
+      'Cada bloque guarda sus datos, su propio sello matemático (Hash SHA-256) y el sello del bloque anterior. Prueba reproducir el flujo o edita los datos del Bloque #1 para ver qué ocurre.',
+    playBtn: '▶ Animar flujo',
+    tamperBtn: '⚡ Alterar Bloque #1',
+    resetBtn: '↺ Restaurar cadena',
+    statusValid: 'Cadena íntegra y verificada',
+    statusBroken: '¡Cadena alterada! El sello ya no coincide',
+    blockLabel: 'Bloque',
+    dataLabel: 'Datos (Transacciones)',
+    prevHashLabel: 'Hash Anterior',
+    hashLabel: 'Hash Actual (SHA-256)',
+    genesis: '00000000 (Génesis)',
+    validTag: 'Válido',
+    invalidTag: 'Roto',
+    hint: 'Tip: También puedes escribir directamente dentro de "Datos" en cualquier bloque.',
+    defaultData: [
+      'Ana → Carlos: 50',
+      'Carlos → Lucía: 20',
+      'Lucía → Pedro: 10',
+    ],
+    tamperedText: 'Ana → Carlos: 9999 (Alterado)',
+  },
+  en: {
+    badge: 'Interactive simulation',
+    title: 'How a Blockchain works in real time',
+    subtitle:
+      'Each block stores its data, its own mathematical seal (SHA-256 Hash), and the previous block’s seal. Play the flow animation or edit Block #1 data to see what happens.',
+    playBtn: '▶ Animate flow',
+    tamperBtn: '⚡ Tamper Block #1',
+    resetBtn: '↺ Restore chain',
+    statusValid: 'Chain verified & intact',
+    statusBroken: 'Chain tampered! Hashes no longer match',
+    blockLabel: 'Block',
+    dataLabel: 'Data (Transactions)',
+    prevHashLabel: 'Previous Hash',
+    hashLabel: 'Current Hash (SHA-256)',
+    genesis: '00000000 (Genesis)',
+    validTag: 'Valid',
+    invalidTag: 'Broken',
+    hint: 'Tip: You can also type directly inside the "Data" field of any block.',
+    defaultData: [
+      'Alice → Bob: 50',
+      'Bob → Carol: 20',
+      'Carol → Dave: 10',
+    ],
+    tamperedText: 'Alice → Bob: 9999 (Tampered)',
+  },
+}[lang];
+---
+
+<div
+  class="not-prose my-8 rounded-2xl border border-gray-200 dark:border-slate-800 bg-gray-50/80 dark:bg-slate-900/60 p-5 sm:p-6 shadow-sm"
+  data-blockchain-demo
+  data-copy={JSON.stringify(copy)}
+>
+  <!-- Header -->
+  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+    <div>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider bg-blue-100 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 mb-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+        {copy.badge}
+      </span>
+      <h3 class="text-lg font-bold text-gray-900 dark:text-white leading-snug">
+        {copy.title}
+      </h3>
+    </div>
+
+    <div
+      id="bc-global-status"
+      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shrink-0 transition-colors"
+    >
+      <span id="bc-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span id="bc-status-text">{copy.statusValid}</span>
+    </div>
+  </div>
+
+  <p class="text-xs sm:text-sm text-gray-600 dark:text-gray-300 mb-5 leading-relaxed">
+    {copy.subtitle}
+  </p>
+
+  <!-- Controls -->
+  <div class="flex flex-wrap items-center gap-2.5 mb-6">
+    <button
+      type="button"
+      id="bc-play-btn"
+      class="px-3.5 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.98] transition-all cursor-pointer shadow-sm"
+    >
+      {copy.playBtn}
+    </button>
+    <button
+      type="button"
+      id="bc-tamper-btn"
+      class="px-3.5 py-2 rounded-xl text-xs font-semibold text-amber-800 dark:text-amber-200 bg-amber-100 hover:bg-amber-200 dark:bg-amber-950/60 dark:hover:bg-amber-900/60 border border-amber-300 dark:border-amber-800/60 active:scale-[0.98] transition-all cursor-pointer"
+    >
+      {copy.tamperBtn}
+    </button>
+    <button
+      type="button"
+      id="bc-reset-btn"
+      class="px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white hover:bg-gray-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-gray-200 dark:border-slate-700 active:scale-[0.98] transition-all cursor-pointer"
+    >
+      {copy.resetBtn}
+    </button>
+  </div>
+
+  <!-- Blocks Chain -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch relative">
+    {[0, 1, 2].map((idx) => (
+      <div class="relative flex flex-col">
+        <div
+          id={`bc-card-${idx}`}
+          class="flex-1 rounded-xl border-2 border-emerald-400/70 dark:border-emerald-600/60 bg-white dark:bg-slate-950/70 p-4 shadow-sm transition-all duration-300 flex flex-col justify-between"
+        >
+          <div>
+            <!-- Card Top -->
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-gray-900 dark:text-white">
+                {copy.blockLabel} #{idx + 1}
+              </span>
+              <span
+                id={`bc-tag-${idx}`}
+                class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300"
+              >
+                {copy.validTag}
+              </span>
+            </div>
+
+            <!-- Prev Hash -->
+            <div class="mb-3">
+              <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+                {copy.prevHashLabel}
+              </label>
+              <div
+                id={`bc-prev-${idx}`}
+                class="font-mono text-[11px] px-2.5 py-1.5 rounded-lg bg-gray-100 dark:bg-slate-900 text-gray-600 dark:text-gray-300 truncate border border-gray-200 dark:border-slate-800"
+              >
+                {idx === 0 ? copy.genesis : '...'}
+              </div>
+            </div>
+
+            <!-- Data Input -->
+            <div class="mb-3">
+              <label
+                for={`bc-data-${idx}`}
+                class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1"
+              >
+                {copy.dataLabel}
+              </label>
+              <input
+                id={`bc-data-${idx}`}
+                type="text"
+                value={copy.defaultData[idx]}
+                class="w-full text-xs px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-100 border border-gray-300 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Current Hash -->
+          <div>
+            <label class="block text-[10px] font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-1">
+              {copy.hashLabel}
+            </label>
+            <div
+              id={`bc-hash-${idx}`}
+              class="font-mono text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 truncate border border-emerald-200 dark:border-emerald-800/50 transition-colors"
+            >
+              ...
+            </div>
+          </div>
+        </div>
+
+        {/* Connector Arrow for desktop & mobile */}
+        {idx < 2 && (
+          <div
+            id={`bc-arrow-${idx}`}
+            class="flex items-center justify-center py-1.5 md:py-0 md:hidden text-emerald-500 font-bold text-sm transition-colors"
+            aria-hidden="true"
+          >
+            ↓
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+
+  <p class="mt-4 text-[11px] text-gray-500 dark:text-gray-400">
+    {copy.hint}
+  </p>
+</div>
+
+<style>
+  @keyframes bcPulseRing {
+    0% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55);
+    }
+    50% {
+      transform: scale(1.02);
+      box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
+    }
+    100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0);
+    }
+  }
+
+  .bc-animating {
+    animation: bcPulseRing 0.85s ease-in-out;
+    border-color: #3b82f6 !important;
+  }
+</style>
+
+<script>
+  function initBlockchainDemo() {
+    const root = document.querySelector('[data-blockchain-demo]');
+    if (!root) return;
+
+    const copy = JSON.parse(root.getAttribute('data-copy') || '{}');
+
+    async function sha256Short(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(text);
+        const buf = await window.crypto.subtle.digest('SHA-256', encoded);
+        const hex = Array.from(new Uint8Array(buf))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+        return '0x' + hex.slice(0, 12);
+      }
+      // Fallback hash
+      let h = 0x811c9dc5;
+      for (let i = 0; i < text.length; i++) {
+        h ^= text.charCodeAt(i);
+        h = Math.imul(h, 0x01000193);
+      }
+      return '0x' + (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    const inputs = [0, 1, 2].map((i) => document.getElementById(`bc-data-${i}`));
+    const prevEls = [0, 1, 2].map((i) => document.getElementById(`bc-prev-${i}`));
+    const hashEls = [0, 1, 2].map((i) => document.getElementById(`bc-hash-${i}`));
+    const cards = [0, 1, 2].map((i) => document.getElementById(`bc-card-${i}`));
+    const tags = [0, 1, 2].map((i) => document.getElementById(`bc-tag-${i}`));
+    const globalStatus = document.getElementById('bc-global-status');
+    const statusDot = document.getElementById('bc-status-dot');
+    const statusText = document.getElementById('bc-status-text');
+
+    let baselineHashes = ['', '', ''];
+    let baselinePrev = [copy.genesis, '', ''];
+
+    async function computeBaseline() {
+      let prev = copy.genesis;
+      for (let i = 0; i < 3; i++) {
+        baselinePrev[i] = prev;
+        const hash = await sha256Short(`${i + 1}|${prev}|${copy.defaultData[i]}`);
+        baselineHashes[i] = hash;
+        prev = hash;
+      }
+    }
+
+    function setCardState(idx, isValid) {
+      const card = cards[idx];
+      const tag = tags[idx];
+      const hashEl = hashEls[idx];
+      if (!card || !tag || !hashEl) return;
+
+      if (isValid) {
+        card.className =
+          'flex-1 rounded-xl border-2 border-emerald-400/70 dark:border-emerald-600/60 bg-white dark:bg-slate-950/70 p-4 shadow-sm transition-all duration-300 flex flex-col justify-between';
+        tag.className =
+          'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300';
+        tag.textContent = copy.validTag;
+        hashEl.className =
+          'font-mono text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 truncate border border-emerald-200 dark:border-emerald-800/50 transition-colors';
+      } else {
+        card.className =
+          'flex-1 rounded-xl border-2 border-rose-500/80 dark:border-rose-500/70 bg-rose-50/40 dark:bg-rose-950/20 p-4 shadow-sm transition-all duration-300 flex flex-col justify-between';
+        tag.className =
+          'text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-rose-100 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300';
+        tag.textContent = copy.invalidTag;
+        hashEl.className =
+          'font-mono text-[11px] font-semibold px-2.5 py-1.5 rounded-lg bg-rose-100 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 truncate border border-rose-300 dark:border-rose-800/60 transition-colors';
+      }
+    }
+
+    function setGlobalState(allValid) {
+      if (!globalStatus || !statusDot || !statusText) return;
+      if (allValid) {
+        globalStatus.className =
+          'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border border-emerald-200 dark:border-emerald-800/60 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 shrink-0 transition-colors';
+        statusDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        statusText.textContent = copy.statusValid;
+      } else {
+        globalStatus.className =
+          'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold border border-rose-200 dark:border-rose-800/60 bg-rose-50 dark:bg-rose-950/40 text-rose-700 dark:text-rose-300 shrink-0 transition-colors';
+        statusDot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping';
+        statusText.textContent = copy.statusBroken;
+      }
+    }
+
+    async function evaluateChain() {
+      let prev = copy.genesis;
+      let chainBroken = false;
+
+      for (let i = 0; i < 3; i++) {
+        const val = inputs[i]?.value ?? '';
+        prevEls[i].textContent = prev;
+
+        // Calculate this block's real hash with the current prev + data
+        const currentHash = await sha256Short(`${i + 1}|${prev}|${val}`);
+        hashEls[i].textContent = currentHash;
+
+        // A block is valid only if it matches the sealed baseline hash and nothing prior was broken
+        const isBlockValid = !chainBroken && currentHash === baselineHashes[i];
+        if (!isBlockValid) chainBroken = true;
+
+        setCardState(i, isBlockValid);
+        prev = currentHash;
+      }
+
+      setGlobalState(!chainBroken);
+    }
+
+    async function playAnimation() {
+      // Reset to valid baseline first, then pulse block 1 -> 2 -> 3 sequentially
+      for (let i = 0; i < 3; i++) {
+        if (inputs[i]) inputs[i].value = copy.defaultData[i];
+      }
+      await evaluateChain();
+
+      for (let i = 0; i < 3; i++) {
+        const card = cards[i];
+        if (!card) continue;
+        card.classList.remove('bc-animating');
+        void card.offsetWidth;
+        card.classList.add('bc-animating');
+        await new Promise((r) => setTimeout(r, 650));
+      }
+    }
+
+    inputs.forEach((input) => {
+      input?.addEventListener('input', () => {
+        evaluateChain();
+      });
+    });
+
+    document.getElementById('bc-play-btn')?.addEventListener('click', playAnimation);
+
+    document.getElementById('bc-tamper-btn')?.addEventListener('click', () => {
+      if (inputs[0]) {
+        inputs[0].value = copy.tamperedText;
+        evaluateChain();
+      }
+    });
+
+    document.getElementById('bc-reset-btn')?.addEventListener('click', () => {
+      for (let i = 0; i < 3; i++) {
+        if (inputs[i]) inputs[i].value = copy.defaultData[i];
+      }
+      evaluateChain();
+    });
+
+    computeBaseline().then(evaluateChain);
+  }
+
+  initBlockchainDemo();
+  document.addEventListener('astro:after-swap', initBlockchainDemo);
+</script>
