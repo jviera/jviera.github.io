@@ -1,0 +1,195 @@
+---
+interface Props {
+  src: string;
+  title?: string;
+  subtitle?: string;
+  lang?: 'es' | 'en';
+}
+
+const {
+  src,
+  lang = 'es',
+  title = lang === 'es' ? 'Escucha el resumen en audio' : 'Listen to the audio summary',
+  subtitle = lang === 'es' ? 'Episodio en español sobre este artículo' : 'Audio episode (in Spanish)',
+} = Astro.props;
+
+const labels = {
+  es: {
+    play: 'Reproducir audio',
+    pause: 'Pausar audio',
+    seek: 'Progreso del audio',
+    speed: 'Velocidad de reproducción',
+  },
+  en: {
+    play: 'Play audio',
+    pause: 'Pause audio',
+    seek: 'Audio progress',
+    speed: 'Playback speed',
+  },
+}[lang];
+---
+
+<div
+  class="not-prose my-6 rounded-xl border border-zinc-200 bg-zinc-50/80 p-4 shadow-sm transition-colors dark:border-zinc-800 dark:bg-zinc-900/70"
+  data-audio-player
+  data-label-play={labels.play}
+  data-label-pause={labels.pause}
+>
+  <audio preload="metadata" src={src}></audio>
+
+  <div class="flex items-center gap-3.5 sm:gap-4">
+    <button
+      type="button"
+      data-play-btn
+      aria-label={labels.play}
+      class="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-indigo-600 text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 dark:bg-indigo-500 dark:hover:bg-indigo-400 dark:focus-visible:ring-offset-zinc-900"
+    >
+      <svg data-icon-play class="ml-0.5 h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5.14v14l11-7-11-7z" />
+      </svg>
+      <svg data-icon-pause class="hidden h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 5h4v14H6zm8 0h4v14h-4z" />
+      </svg>
+    </button>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex items-baseline justify-between gap-2">
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-zinc-900 dark:text-zinc-100">{title}</p>
+          <p class="truncate text-xs text-zinc-500 dark:text-zinc-400">{subtitle}</p>
+        </div>
+        <button
+          type="button"
+          data-speed-btn
+          aria-label={labels.speed}
+          class="shrink-0 cursor-pointer rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
+        >
+          1x
+        </button>
+      </div>
+
+      <div class="mt-2.5 flex items-center gap-2.5">
+        <span data-current-time class="w-10 shrink-0 font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+          0:00
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          value="0"
+          step="0.1"
+          data-seek-bar
+          aria-label={labels.seek}
+          class="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-zinc-200 accent-indigo-600 dark:bg-zinc-700 dark:accent-indigo-400"
+        />
+        <span data-duration class="w-10 shrink-0 text-right font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+          --:--
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function formatTime(seconds: number): string {
+    if (!Number.isFinite(seconds) || seconds < 0) return '--:--';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  }
+
+  function initAudioPlayers() {
+    const players = document.querySelectorAll<HTMLElement>('[data-audio-player]');
+    const speeds = [1, 1.25, 1.5, 2];
+
+    players.forEach((container) => {
+      if (container.dataset.initialized === 'true') return;
+      container.dataset.initialized = 'true';
+
+      const audio = container.querySelector<HTMLAudioElement>('audio');
+      const playBtn = container.querySelector<HTMLButtonElement>('[data-play-btn]');
+      const iconPlay = container.querySelector<SVGElement>('[data-icon-play]');
+      const iconPause = container.querySelector<SVGElement>('[data-icon-pause]');
+      const seekBar = container.querySelector<HTMLInputElement>('[data-seek-bar]');
+      const currentTimeEl = container.querySelector<HTMLElement>('[data-current-time]');
+      const durationEl = container.querySelector<HTMLElement>('[data-duration]');
+      const speedBtn = container.querySelector<HTMLButtonElement>('[data-speed-btn]');
+
+      if (!audio || !playBtn || !iconPlay || !iconPause || !seekBar || !currentTimeEl || !durationEl || !speedBtn) {
+        return;
+      }
+
+      const playLabel = container.dataset.labelPlay || 'Play';
+      const pauseLabel = container.dataset.labelPause || 'Pause';
+      let speedIdx = 0;
+      let isSeeking = false;
+
+      const updatePlayState = (playing: boolean) => {
+        iconPlay.classList.toggle('hidden', playing);
+        iconPause.classList.toggle('hidden', !playing);
+        playBtn.setAttribute('aria-label', playing ? pauseLabel : playLabel);
+      };
+
+      const syncDuration = () => {
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          durationEl.textContent = formatTime(audio.duration);
+          seekBar.max = String(audio.duration);
+        }
+      };
+
+      if (audio.readyState >= 1) {
+        syncDuration();
+      }
+
+      audio.addEventListener('loadedmetadata', syncDuration);
+      audio.addEventListener('durationchange', syncDuration);
+
+      audio.addEventListener('timeupdate', () => {
+        if (!isSeeking) {
+          seekBar.value = String(audio.currentTime);
+          currentTimeEl.textContent = formatTime(audio.currentTime);
+        }
+      });
+
+      audio.addEventListener('play', () => updatePlayState(true));
+      audio.addEventListener('pause', () => updatePlayState(false));
+      audio.addEventListener('ended', () => {
+        updatePlayState(false);
+        seekBar.value = '0';
+        currentTimeEl.textContent = '0:00';
+      });
+
+      playBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          // Pause any other playing audio elements on the page
+          document.querySelectorAll<HTMLAudioElement>('audio').forEach((other) => {
+            if (other !== audio && !other.paused) other.pause();
+          });
+          audio.play().catch(() => {});
+        } else {
+          audio.pause();
+        }
+      });
+
+      seekBar.addEventListener('input', () => {
+        isSeeking = true;
+        currentTimeEl.textContent = formatTime(Number(seekBar.value));
+      });
+
+      seekBar.addEventListener('change', () => {
+        audio.currentTime = Number(seekBar.value);
+        isSeeking = false;
+      });
+
+      speedBtn.addEventListener('click', () => {
+        speedIdx = (speedIdx + 1) % speeds.length;
+        const nextSpeed = speeds[speedIdx];
+        audio.playbackRate = nextSpeed;
+        speedBtn.textContent = `${nextSpeed}x`;
+      });
+    });
+  }
+
+  initAudioPlayers();
+  document.addEventListener('astro:after-swap', initAudioPlayers);
+</script>
