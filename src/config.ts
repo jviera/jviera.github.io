@@ -6,12 +6,12 @@ export const SITE = {
   url: 'https://jviera.github.io',
   avatar: '/avatar.jpg',
   role: {
-    es: 'Software Engineer',
+    es: 'Ingeniero de Software',
     en: 'Software Engineer',
   },
   bio: {
-    es: 'Autodidacta, pragmático, apasionado de la tecnología especialmente interesado en el desarrollo de Software.',
-    en: 'Self-taught, pragmatic, and passionate about technology, with a particular interest in software development.',
+    es: 'Autodidacta, pragmático y apasionado por la tecnología, con un interés particular en el análisis, diseño y desarrollo de software.',
+    en: 'Self-taught, pragmatic, technology enthusiast deeply interested in Software Engineering, data architecture, DevOps automation, and high-performance backend systems.',
   },
   location: 'Toluca, México / Remoto',
   social: {

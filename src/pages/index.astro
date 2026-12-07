@@ -23,7 +23,7 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.lan
 
     <div class="prose dark:prose-invert text-gray-600 dark:text-gray-300 text-base sm:text-lg leading-relaxed">
       <p>
-        Este espacio sirve para documentar mis ideas y pensamientos en formato de blog, y publicar proyectos de código abierto.
+        Este espacio sirve para documentar ideas y pensamientos en formato de blog, y publicar proyectos de código abierto.
       </p>
     </div>
   </section>
@@ -40,25 +40,25 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.lan
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="p-5 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50">
         <div class="text-2xl mb-2">⚡</div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-1">Desarrollo Web & Frontend</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-1">Desarrollo de Software</h4>
         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-          Arquitectura moderna, interfaces responsivas, accesibilidad y optimización web con Astro, React, Tailwind CSS y TypeScript.
+          Desarrollo de Software backend & mobile. 
         </p>
       </div>
 
       <div class="p-5 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50">
         <div class="text-2xl mb-2">🗄️</div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-1">Bases de Datos & Arquitectura</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-1">Bases de Datos</h4>
         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-          Especialidad en modelado relacional y NoSQL, optimización de consultas SQL (tuning), índices, alta disponibilidad e integridad de datos.
+          Análisis y diseño de Base de Datos relacionales (PostgreSQL, Oracle, MySQL, etc)
         </p>
       </div>
 
       <div class="p-5 rounded-xl border border-gray-200 dark:border-slate-800 bg-gray-50/50 dark:bg-slate-900/50">
         <div class="text-2xl mb-2">🚀</div>
-        <h4 class="font-bold text-gray-900 dark:text-white mb-1">DevOps & Buenas Prácticas</h4>
+        <h4 class="font-bold text-gray-900 dark:text-white mb-1">DevOps</h4>
         <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
-          Integración continua (CI/CD) con GitHub Actions, despliegue estático, testing automatizado y control de versiones con Git.
+          Integración continua (CI/CD) con GitLab, testing y despliegue automatizado. Docker & Kubernetes.
         </p>
       </div>
     </div>
@@ -114,7 +114,7 @@ const featuredProjects = (await getCollection('projects', ({ data }) => data.lan
           <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
           </svg>
-          Últimos Pensamientos & Publicaciones
+          Últimas Publicaciones
         </h3>
         <a href="/blog" class="text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
           Ver todo el blog →
