@@ -10,7 +10,7 @@ export const SITE = {
     en: 'Software Engineer',
   },
   bio: {
-    es: 'Autodidacta, pragmático y apasionado por la tecnología, con un interés particular en el análisis, diseño y desarrollo de software.',
+    es: 'Autodidacta, pragmático y apasionado por la tecnología, con un interés especial en el desarrollo de software.',
     en: 'Self-taught, pragmatic, technology enthusiast deeply interested in Software Engineering, data architecture, DevOps automation, and high-performance backend systems.',
   },
   location: 'Toluca, México / Remoto',

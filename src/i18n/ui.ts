@@ -15,7 +15,7 @@ export const ui = {
     'sidebar.contact': 'Contacto',
     'sidebar.follow': 'Seguir',
     'sidebar.cv_download': 'Descargar CV (PDF)',
-    'blog.title': 'Pensamientos & Publicaciones',
+    'blog.title': 'Blog',
     'blog.subtitle': 'Artículos, notas técnicas y reflexiones sobre desarrollo y tecnología.',
     'blog.read_more': 'Leer publicación',
     'blog.reading_time': 'min de lectura',
