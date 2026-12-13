@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Horizon / water line -->
+  <path d="M60 320 Q200 305 340 320 T620 320 T740 320" stroke="#BFDBFE" stroke-width="4" stroke-linecap="round"/>
+  <!-- Floating decision balloon pulled down by anchor -->
+  <ellipse cx="470" cy="145" rx="68" ry="76" fill="#2563EB"/>
+  <ellipse cx="450" cy="130" rx="22" ry="38" fill="#60A5FA" opacity="0.45"/>
+  <rect x="452" y="222" width="36" height="20" rx="4" fill="#1E3A8A"/>
+  <!-- Tether rope pulling it down toward the anchor -->
+  <path d="M460 242 C410 270, 310 275, 250 285" stroke="#64748B" stroke-width="4" stroke-dasharray="8 6"/>
+  <!-- Heavy iron anchor -->
+  <g transform="translate(175, 195)">
+    <circle cx="65" cy="24" r="14" stroke="#1E3A8A" stroke-width="8" fill="#FFFFFF"/>
+    <line x1="65" y1="38" x2="65" y2="148" stroke="#1E3A8A" stroke-width="12" stroke-linecap="round"/>
+    <line x1="35" y1="68" x2="95" y2="68" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+    <path d="M18 112 C22 152, 108 152, 112 112" stroke="#1E3A8A" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <polygon points="10,118 26,98 32,122" fill="#1E3A8A"/>
+    <polygon points="120,118 104,98 98,122" fill="#1E3A8A"/>
+  </g>
+  <!-- Reference tag on anchor -->
+  <rect x="92" y="255" width="76" height="44" rx="8" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="110" cy="277" r="5" fill="#F59E0B"/>
+  <line x1="124" y1="271" x2="154" y2="271" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+  <line x1="124" y1="283" x2="146" y2="283" stroke="#B45309" stroke-width="4" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Ghosted missing planes in background -->
+  <g opacity="0.18" stroke="#64748B" stroke-width="3" stroke-dasharray="6 5" fill="none">
+    <path d="M120 130 L170 130 L188 95 L204 95 L196 130 L225 130 L236 112 L248 112 L242 136 L248 160 L236 160 L225 142 L196 142 L204 177 L188 177 L170 142 L120 142 Z"/>
+    <path d="M555 290 L605 290 L623 255 L639 255 L631 290 L660 290 L671 272 L683 272 L677 296 L683 320 L671 320 L660 302 L631 302 L639 337 L623 337 L605 302 L555 302 Z"/>
+  </g>
+  <!-- Main surviving airplane silhouette -->
+  <path d="M210 212 L335 212 L385 100 L425 100 L405 212 L520 212 L555 155 L585 155 L568 225 L585 295 L555 295 L520 238 L405 238 L425 350 L385 350 L335 238 L210 238 C185 238, 185 212, 210 212 Z" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Red/Amber bullet dots ONLY on wings & tail (returning planes) -->
+  <circle cx="385" cy="145" r="7" fill="#F59E0B"/>
+  <circle cx="403" cy="172" r="7" fill="#F59E0B"/>
+  <circle cx="395" cy="122" r="7" fill="#F59E0B"/>
+  <circle cx="390" cy="295" r="7" fill="#F59E0B"/>
+  <circle cx="405" cy="322" r="7" fill="#F59E0B"/>
+  <circle cx="380" cy="272" r="7" fill="#F59E0B"/>
+  <circle cx="545" cy="182" r="7" fill="#F59E0B"/>
+  <circle cx="550" cy="268" r="7" fill="#F59E0B"/>
+  <!-- Unmarked critical cockpit & engine zones highlighted with dashed blue ring -->
+  <circle cx="255" cy="225" r="24" stroke="#2563EB" stroke-width="3" stroke-dasharray="5 5"/>
+  <circle cx="465" cy="225" r="22" stroke="#2563EB" stroke-width="3" stroke-dasharray="5 5"/>
+</svg>

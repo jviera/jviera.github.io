@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Axes -->
+  <line x1="80" y1="365" x2="720" y2="365" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <line x1="80" y1="75" x2="80" y2="365" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Dunning-Kruger curve area -->
+  <path d="M80 365 C120 365, 145 120, 195 120 C245 120, 275 335, 355 335 C445 335, 555 240, 700 135 L700 365 Z" fill="#EFF6FF"/>
+  <!-- Dunning-Kruger curve stroke -->
+  <path d="M80 365 C120 365, 145 120, 195 120 C245 120, 275 335, 355 335 C445 335, 555 240, 700 135" stroke="#2563EB" stroke-width="6" stroke-linecap="round"/>
+  <!-- Confident flag on Mount Stupid -->
+  <circle cx="195" cy="120" r="10" fill="#F59E0B" stroke="#FFFFFF" stroke-width="3"/>
+  <line x1="195" y1="110" x2="195" y2="62" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round"/>
+  <polygon points="195,62 245,76 195,90" fill="#F59E0B"/>
+  <!-- Valley dot -->
+  <circle cx="355" cy="335" r="9" fill="#64748B" stroke="#FFFFFF" stroke-width="3"/>
+  <!-- Steady mastery climb -->
+  <circle cx="670" cy="155" r="10" fill="#1E3A8A" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M625 182 L650 165" stroke="#1E3A8A" stroke-width="3" stroke-dasharray="5 5"/>
+  <!-- Subtle distant mountain range -->
+  <path d="M510 365 L615 215 L720 365" fill="#DBEAFE" opacity="0.45"/>
+</svg>

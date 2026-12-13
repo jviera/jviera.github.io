@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Scale base -->
+  <rect x="355" y="340" width="90" height="22" rx="6" fill="#1E3A8A"/>
+  <line x1="400" y1="130" x2="400" y2="340" stroke="#1E3A8A" stroke-width="12" stroke-linecap="round"/>
+  <!-- Tilted beam: left side (loss) is weighed down much heavier -->
+  <g transform="rotate(-14 400 155)">
+    <line x1="160" y1="155" x2="640" y2="155" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+    <!-- Left pan (1 lost coin with giant heavy shadow) -->
+    <line x1="175" y1="155" x2="145" y2="255" stroke="#64748B" stroke-width="3"/>
+    <line x1="175" y1="155" x2="205" y2="255" stroke="#64748B" stroke-width="3"/>
+    <path d="M120 255 H230 C220 278, 130 278, 120 255 Z" fill="#1E3A8A"/>
+    <!-- Single amber lost coin + heavy dark weight -->
+    <circle cx="175" cy="232" r="22" fill="#F59E0B" stroke="#B45309" stroke-width="4"/>
+    <ellipse cx="175" cy="295" rx="62" ry="18" fill="#1E293B" opacity="0.22"/>
+    <!-- Right pan (several gained blue coins, lighter) -->
+    <line x1="625" y1="155" x2="595" y2="255" stroke="#64748B" stroke-width="3"/>
+    <line x1="625" y1="155" x2="655" y2="255" stroke="#64748B" stroke-width="3"/>
+    <path d="M570 255 H680 C670 278, 580 278, 570 255 Z" fill="#2563EB"/>
+    <circle cx="602" cy="237" r="16" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3"/>
+    <circle cx="642" cy="237" r="16" fill="#3B82F6" stroke="#1D4ED8" stroke-width="3"/>
+    <circle cx="622" cy="212" r="16" fill="#60A5FA" stroke="#1D4ED8" stroke-width="3"/>
+  </g>
+  <circle cx="400" cy="155" r="14" fill="#F59E0B" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

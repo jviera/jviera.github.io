@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Warm glowing halo aura -->
+  <circle cx="400" cy="215" r="145" fill="#FEF3C7" opacity="0.55"/>
+  <circle cx="400" cy="215" r="105" fill="#FDE68A" opacity="0.45"/>
+  <!-- Floating golden halo ring -->
+  <ellipse cx="400" cy="112" rx="58" ry="15" stroke="#F59E0B" stroke-width="8" fill="none"/>
+  <!-- Central silhouette -->
+  <circle cx="400" cy="182" r="42" fill="#1E3A8A"/>
+  <path d="M325 320 C325 245, 475 245, 475 320 Z" fill="#1E3A8A"/>
+  <!-- Orbiting unrelated trait badges all glowing positively -->
+  <g>
+    <rect x="145" y="125" width="76" height="76" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <path d="M183 145 L189 158 L203 160 L193 170 L195 184 L183 177 L171 184 L173 170 L163 160 L177 158 Z" fill="#F59E0B"/>
+    <rect x="145" y="255" width="76" height="76" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <path d="M167 293 L179 305 L201 281" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="579" y="125" width="76" height="76" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <path d="M617 145 L623 158 L637 160 L627 170 L629 184 L617 177 L605 184 L607 170 L597 160 L611 158 Z" fill="#F59E0B"/>
+    <rect x="579" y="255" width="76" height="76" rx="16" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/>
+    <path d="M601 293 L613 305 L635 281" stroke="#2563EB" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
