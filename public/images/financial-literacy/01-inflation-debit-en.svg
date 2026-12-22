@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" rx="16" fill="#F8FAFC"/>
+  <rect x="24" y="24" width="752" height="402" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+  <!-- Title / minimal label -->
+  <text x="64" y="72" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1E3A8A">Purchasing power in a debit account (0% return)</text>
+  <!-- Grid lines -->
+  <line x1="64" y1="120" x2="736" y2="120" stroke="#F1F5F9" stroke-width="2"/>
+  <line x1="64" y1="185" x2="736" y2="185" stroke="#F1F5F9" stroke-width="2"/>
+  <line x1="64" y1="250" x2="736" y2="250" stroke="#F1F5F9" stroke-width="2"/>
+  <line x1="64" y1="315" x2="736" y2="315" stroke="#F1F5F9" stroke-width="2"/>
+  <!-- Nominal line (flat, same dollar amount) -->
+  <line x1="64" y1="120" x2="736" y2="120" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 6"/>
+  <text x="560" y="108" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#64748B">Nominal balance (same)</text>
+  <!-- Baseline -->
+  <line x1="64" y1="365" x2="736" y2="365" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+  <!-- Shrinking real value bars (5% annual inflation illustrative) -->
+  <rect x="95" y="120" width="90" height="245" rx="8" fill="#2563EB"/>
+  <rect x="225" y="120" width="90" height="47" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="225" y="172" width="90" height="193" rx="8" fill="#2563EB"/>
+  <rect x="355" y="120" width="90" height="90" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="355" y="215" width="90" height="150" rx="8" fill="#3B82F6"/>
+  <rect x="485" y="120" width="90" height="123" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="485" y="248" width="90" height="117" rx="8" fill="#3B82F6"/>
+  <rect x="615" y="120" width="90" height="150" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="615" y="275" width="90" height="90" rx="8" fill="#60A5FA"/>
+  <!-- Values inside blue bars -->
+  <text x="140" y="250" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">100%</text>
+  <text x="270" y="274" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">78%</text>
+  <text x="400" y="295" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">61%</text>
+  <text x="530" y="312" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">48%</text>
+  <text x="660" y="326" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1E3A8A">38%</text>
+  <!-- Year labels -->
+  <text x="140" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Year 0</text>
+  <text x="270" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Year 5</text>
+  <text x="400" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Year 10</text>
+  <text x="530" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Year 15</text>
+  <text x="660" y="395" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#475569">Year 20</text>
+</svg>
