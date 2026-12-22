@@ -8,7 +8,7 @@ const t = useTranslations(lang);
 const projects = await getCollection('projects', ({ data }) => data.lang === 'en');
 ---
 
-<BaseLayout title={t('projects.title')} lang={lang}>
+<BaseLayout title={t('projects.title')} lang={lang} showSidebar={false}>
   <div class="mb-8">
     <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white tracking-tight">
       {t('projects.title')}

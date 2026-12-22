@@ -8,11 +8,20 @@ const { date, lang = 'es' } = Astro.props;
 
 const formattedDate = new Intl.DateTimeFormat(lang === 'es' ? 'es-ES' : 'en-US', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric',
-}).format(date);
+})
+  .formatToParts(date)
+  .map((part) => {
+    if (part.type === 'month') {
+      const clean = part.value.replace('.', '');
+      return clean.charAt(0).toUpperCase() + clean.slice(1);
+    }
+    return part.value;
+  })
+  .join('');
 ---
 
-<time datetime={date.toISOString()} class="text-sm text-gray-500 dark:text-gray-400">
+<time datetime={date.toISOString()} class="whitespace-nowrap text-gray-500 dark:text-gray-400">
   {formattedDate}
 </time>
